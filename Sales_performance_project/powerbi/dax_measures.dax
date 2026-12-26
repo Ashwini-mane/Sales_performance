@@ -1,0 +1,25 @@
+-- Rename the imported table to sales_transactions, or update references below.
+Total Sales = SUM(sales_transactions[Sales])
+
+Total Profit = SUM(sales_transactions[Profit])
+
+Total Orders = DISTINCTCOUNT(sales_transactions[Order_ID])
+
+Units Sold = SUM(sales_transactions[Quantity])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Average Discount % = AVERAGE(sales_transactions[Discount])
+
+Sales per Unit = DIVIDE([Total Sales], [Units Sold], 0)
+
+-- Optional time intelligence:
+-- Create a Date table, mark it as the Date table, and relate Date[Date]
+-- to sales_transactions[Order_Date].
+Sales Previous Month =
+CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH))
+
+Sales MoM Change % =
+DIVIDE([Total Sales] - [Sales Previous Month], [Sales Previous Month], 0)
